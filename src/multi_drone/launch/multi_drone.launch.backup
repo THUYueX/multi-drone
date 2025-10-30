@@ -1,0 +1,479 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="px4_home" default="/home/wumengyu/swarm/gazabo/PX4-Autopilot"/>
+    
+    <!-- 设置环境变量 -->
+    <env name="GAZEBO_PLUGIN_PATH" value="$(arg px4_home)/build/px4_sitl_default/build_gazebo-classic"/>
+    <env name="GAZEBO_MODEL_PATH" value="$(arg px4_home)/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models"/>
+    
+    <!-- 启动Gazebo -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(arg px4_home)/Tools/simulation/gazebo-classic/sitl_gazebo-classic/worlds/empty.world"/>
+        <arg name="gui" value="true"/>
+    </include>
+
+    <!-- 第1排：无人机1-5 -->
+    <group ns="drone1">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="0"/>
+        <arg name="fcu_url" default="udp://:14540@localhost:14560"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="0"/>
+            <arg name="y" value="0"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="wmy_iris_camRay"/>
+            <arg name="mavlink_udp_port" value="14560"/>
+            <arg name="mavlink_tcp_port" value="4560"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone2">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="1"/>
+        <arg name="fcu_url" default="udp://:14541@localhost:14561"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="2"/>
+            <arg name="y" value="0"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="wmy_iris_camRay"/>
+            <arg name="mavlink_udp_port" value="14561"/>
+            <arg name="mavlink_tcp_port" value="4561"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone3">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="2"/>
+        <arg name="fcu_url" default="udp://:14542@localhost:14562"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="4"/>
+            <arg name="y" value="0"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14562"/>
+            <arg name="mavlink_tcp_port" value="4562"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone4">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="3"/>
+        <arg name="fcu_url" default="udp://:14543@localhost:14563"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="6"/>
+            <arg name="y" value="0"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14563"/>
+            <arg name="mavlink_tcp_port" value="4563"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone5">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="4"/>
+        <arg name="fcu_url" default="udp://:14544@localhost:14564"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="8"/>
+            <arg name="y" value="0"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14564"/>
+            <arg name="mavlink_tcp_port" value="4564"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <!-- 第2排：无人机6-10 -->
+    <group ns="drone6">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="5"/>
+        <arg name="fcu_url" default="udp://:14545@localhost:14565"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="0"/>
+            <arg name="y" value="2"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14565"/>
+            <arg name="mavlink_tcp_port" value="4565"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone7">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="6"/>
+        <arg name="fcu_url" default="udp://:14546@localhost:14566"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="2"/>
+            <arg name="y" value="2"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14566"/>
+            <arg name="mavlink_tcp_port" value="4566"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone8">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="7"/>
+        <arg name="fcu_url" default="udp://:14547@localhost:14567"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="4"/>
+            <arg name="y" value="2"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14567"/>
+            <arg name="mavlink_tcp_port" value="4567"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone9">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="8"/>
+        <arg name="fcu_url" default="udp://:14548@localhost:14568"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="6"/>
+            <arg name="y" value="2"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14568"/>
+            <arg name="mavlink_tcp_port" value="4568"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone10">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="9"/>
+        <arg name="fcu_url" default="udp://:14549@localhost:14569"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="8"/>
+            <arg name="y" value="2"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14569"/>
+            <arg name="mavlink_tcp_port" value="4569"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <!-- 第3排：无人机11-15 -->
+    <group ns="drone11">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="10"/>
+        <arg name="fcu_url" default="udp://:14550@localhost:14570"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="0"/>
+            <arg name="y" value="4"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14570"/>
+            <arg name="mavlink_tcp_port" value="4570"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone12">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="11"/>
+        <arg name="fcu_url" default="udp://:14551@localhost:14571"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="2"/>
+            <arg name="y" value="4"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14571"/>
+            <arg name="mavlink_tcp_port" value="4571"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone13">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="12"/>
+        <arg name="fcu_url" default="udp://:14552@localhost:14572"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="4"/>
+            <arg name="y" value="4"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14572"/>
+            <arg name="mavlink_tcp_port" value="4572"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone14">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="13"/>
+        <arg name="fcu_url" default="udp://:14553@localhost:14573"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="6"/>
+            <arg name="y" value="4"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14573"/>
+            <arg name="mavlink_tcp_port" value="4573"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone15">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="14"/>
+        <arg name="fcu_url" default="udp://:14554@localhost:14574"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="8"/>
+            <arg name="y" value="4"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14574"/>
+            <arg name="mavlink_tcp_port" value="4574"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <!-- 第4排：无人机16-20 -->
+    <group ns="drone16">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="15"/>
+        <arg name="fcu_url" default="udp://:14555@localhost:14575"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="0"/>
+            <arg name="y" value="6"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14575"/>
+            <arg name="mavlink_tcp_port" value="4575"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone17">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="16"/>
+        <arg name="fcu_url" default="udp://:14556@localhost:14576"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="2"/>
+            <arg name="y" value="6"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14576"/>
+            <arg name="mavlink_tcp_port" value="4576"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone18">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="17"/>
+        <arg name="fcu_url" default="udp://:14557@localhost:14577"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="4"/>
+            <arg name="y" value="6"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14577"/>
+            <arg name="mavlink_tcp_port" value="4577"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone19">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="18"/>
+        <arg name="fcu_url" default="udp://:14558@localhost:14578"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="6"/>
+            <arg name="y" value="6"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14578"/>
+            <arg name="mavlink_tcp_port" value="4578"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+    <group ns="drone20">
+        <!-- MAVROS and vehicle configs -->
+        <arg name="ID" value="19"/>
+        <arg name="fcu_url" default="udp://:14559@localhost:14579"/>
+        
+        <include file="$(find px4)/launch/single_vehicle_spawn.launch">
+            <arg name="x" value="8"/>
+            <arg name="y" value="6"/>
+            <arg name="z" value="0.5"/>
+            <arg name="vehicle" value="iris"/>
+            <arg name="mavlink_udp_port" value="14579"/>
+            <arg name="mavlink_tcp_port" value="4579"/>
+            <arg name="ID" value="$(arg ID)"/>
+        </include>
+        
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="$(eval 1 + arg('ID'))"/>
+            <arg name="tgt_component" value="1"/>
+        </include>
+    </group>
+
+</launch>
